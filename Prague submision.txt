@@ -1,0 +1,686 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discover Prague | The Heart of Europe</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f8f6f1;
+            color: #292929;
+        }
+
+        /* Navigation */
+        header {
+            background: #202d35;
+            color: Silver;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #d6ae72;
+        }
+
+        /* Hero */
+        .hero {
+            height: 85vh;
+            background:
+                linear-gradient(rgba(4, 61, 248, 0.35), rgba(0,0,0,.5)),
+                url('https://images.unsplash.com/photo-1541849546-216549ae216d?auto=format&fit=crop&w=2000&q=85');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 65px;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 21px;
+            max-width: 650px;
+            line-height: 1.6;
+        }
+
+        .hero button {
+            margin-top: 30px;
+            padding: 15px 35px;
+            background: #c99d61;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            border-radius: 4px;
+        }
+
+        .hero button:hover {
+            background: #a77b42;
+        }
+
+        /* General sections */
+        section {
+            padding: 75px 9%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 20px;
+            color: #263944;
+        }
+
+        .section-description {
+            text-align: center;
+            max-width: 750px;
+            margin: 0 auto 45px;
+            line-height: 1.8;
+            color: #666;
+        }
+
+        /* About */
+        .about {
+            display: flex;
+            align-items: center;
+            gap: 45px;
+        }
+
+        .about img {
+            width: 50%;
+            border-radius: 8px;
+        }
+
+        .about-text {
+            line-height: 1.9;
+        }
+
+        .about-text h2 {
+            font-size: 32px;
+            margin-bottom: 20px;
+            color: #263944;
+        }
+
+        /* Attractions */
+        .attractions {
+            background: #eeeae1;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,.08);
+            transition: transform .3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 22px;
+        }
+
+        .card h3 {
+            color: #263944;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #666;
+            line-height: 1.7;
+        }
+
+        /* Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .gallery-grid img {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+            border-radius: 6px;
+            transition: .3s;
+        }
+
+        .gallery-grid img:hover {
+            transform: scale(1.03);
+        }
+
+        /* Travel information */
+        .travel {
+            background: #263944;
+            color: white;
+            text-align: center;
+        }
+
+        .travel .section-title {
+            color: white;
+        }
+
+        .travel-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .travel-info div {
+            padding: 25px;
+            background: #344b58;
+            border-radius: 8px;
+        }
+
+        .travel-info h3 {
+            color: #d6ae72;
+            margin-bottom: 12px;
+        }
+
+        /* Footer */
+        footer {
+            background: #18242b;
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+
+        footer p {
+            margin: 8px;
+            color: #bbb;
+        }
+
+        /* Responsive */
+        @media(max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 0 7px;
+                font-size: 12px;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .about {
+                flex-direction: column;
+            }
+
+            .about img {
+                width: 100%;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">PRAGUE <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Flag_of_the_Czech_Republic.svg/960px-Flag_of_the_Czech_Republic.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=index&amp;utm_content=thumbnail" jsaction="" class="sFlh5c Jm0Uqe FyHeAf uT7N3d" style="max-width:20px;--xGflle:1.5;" alt="File:Flag of the Czech Republic.svg - Wikimedia Commons" jsname="kn3ccd"> </div>
+        </head>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#attractions">Explore</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#travel">Travel</a>
+            <a href="#hotels">Hotels</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <h1 class="heading">Prague</h1>
+
+<style>
+.heading {
+  background: linear-gradient(to right, red, white, blue);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+</style>
+        <p>
+            Explore the magical streets, historic architecture
+            and unforgettable atmosphere of the heart of Europe.
+        </p>
+        <button onclick="document.getElementById('about').scrollIntoView()">
+            Explore the City
+        </button>
+    </section>
+
+    <section id="about">
+        <div class="about">
+            <img src="https://images.unsplash.com/photo-1519677100203-a0e668c92439?auto=format&fit=crop&w=1000&q=80"
+                 alt="Historic architecture in Prague">
+
+            <div class="about-text">
+                <h2>Welcome to Prague</h2>
+                <h2>Vitejte v Praze</h2>
+                <p>
+                    Prague is the beautiful capital city of the Czech Republic.
+                    Known as the City of a Hundred Spires, it is famous for its
+                    stunning architecture, charming cobblestone streets and
+                    fascinating history.
+                </p>
+                <br>
+                <p>
+                    From medieval castles to beautiful bridges and lively
+                    squares, Prague offers something special for every visitor.
+                    It is a city where history, culture and modern life come
+                    together.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="attractions" id="attractions">
+        <h2 class="section-title">Famous Attractions</h2>
+        <p class="section-description">
+            Discover some of the most beautiful and famous places
+            that make Prague a unique destination.
+        </p>
+
+        <div class="cards">
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1541849546-216549ae216d?auto=format&fit=crop&w=800&q=80"
+                     alt="Charles Bridge">
+                <div class="card-content">
+                    <h3>Charles Bridge</h3>
+                    <p>
+                        A historic stone bridge crossing the Vltava River,
+                        famous for its statues and beautiful views.
+                    </p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/2/28/Old_Town%2C_110_00_Prague-Prague_1%2C_Czech_Republic_-_panoramio_%28201%29.jpg" alt="Provided by Wikipedia" class="" tabindex="0" aria-label="Provided by Wikipedia" role="button" data-bm="6">
+                <div class="card-content">
+                    <h3>Prague Castle</h3>
+                    <p>
+                        One of the world's largest ancient castle complexes,
+                        filled with history and incredible architecture.
+                    </p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://www.amazingczechia.com/wp-content/uploads/2017/06/prague-orloj-01.jpg" jsaction="" class="sFlh5c Jm0Uqe FyHeAf uT7N3d" style="max-width:1500px;--xGflle:1.5;" alt="Prague Astronomical Clock - Orloj - Amazing Czechia" jsname="kn3ccd">
+                <div class="card-content">
+                    <h3>Prague Astronomical Clock</h3>
+                    <p>
+                        A beautiful historic square surrounded by colourful
+                        buildings, cafés and impressive landmarks.
+                    </p>
+                </div>
+            </div>
+
+            <div class="card">
+               <img src="https://dynamic-media.tacdn.com/media/photo-o/2f/bd/47/32/caption.jpg?w=700&amp;h=500&amp;s=1" jsaction="" class="sFlh5c Jm0Uqe FyHeAf uT7N3d" style="max-width:700px;--xGflle:1.4;" alt="THE BEST Vltava River Tickets &amp; Tours - Book Now" jsname="kn3ccd">
+                <div class="card-content">
+                    <h3>Vltava River</h3>
+                    <p>
+                        Enjoy relaxing walks and scenic river views
+                        through the heart of the city.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="gallery">
+        <h2 class="section-title">Prague Photo Gallery</h2>
+        <p class="section-description">
+            Experience the beauty and charm of Prague through photographs.
+        </p>
+
+        <div class="gallery-grid">
+            <img src="https://images.unsplash.com/photo-1541849546-216549ae216d?auto=format&fit=crop&w=800&q=80" alt="Prague architecture">
+            <img src="https://www.amazingczechia.com/wp-content/uploads/2017/08/prague-old-town-hall-orloj.jpg" jsaction="" class="sFlh5c Jm0Uqe FyHeAf uT7N3d" style="max-width:1000px;--xGflle:0.6666666666666666;" alt="Prague Astronomical Clock - Orloj - Amazing Czechia" jsname="kn3ccd">            
+            <img src="https://images.unsplash.com/photo-1519677100203-a0e668c92439?auto=format&fit=crop&w=800&q=80" alt="Historic buildings">
+            <img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SvLop89pTLaaxlOJOhX0LUPiVZtRF83rNkLHfbZ1eo4HR7zMgN0sO4zvKxMN-GN8prlzHNLmgJtNB7j5W3sYCaj8WSUZxRn1VbA1GuwdP2JnyhZKqCvCjqMBDI9S9w9-NSrxCBYA=s680-w680-h510-rw" jsaction="load:trigger.aMp9Zb" class="m7eMIc aQg20b" alt="Photo of john of nepomuk" style="touch-action: auto; user-select: none; -webkit-user-drag: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);">
+            <img src="https://prazskevyhledy.cz/wp-content/uploads/2022/12/vanocni-trhy-praha-staromestske-namesti-DSC_3664.jpg" jsaction="" class="sFlh5c Jm0Uqe FyHeAf uT7N3d" style="max-width:800px;--xGflle:1.5009380863039399;" alt="Vánoční trhy v Praze 2024 | Pražské výhledy" jsname="kn3ccd">
+            <img src="https://cdn.kudyznudy.cz/files/00/00d913fb-4c6b-4d97-95c1-d29014ae8139.webp?v=20251201122956" jsaction="" class="sFlh5c Jm0Uqe FyHeAf uT7N3d" style="max-width:1360px;--xGflle:1.511111111111111;" alt="Pražská vánoční flotila: nazdobena je Mazačka i trolejbus – Kudy z nudy" jsname="kn3ccd">
+        </div>
+    </section>
+
+<!-- Czech Traditional Food -->
+<section class="attractions" id="food">
+
+    <h2 class="section-title">Traditional Czech Food</h2>
+
+    <p class="section-description">
+        Czech cuisine is an important part of the country's culture
+        and traditions. It is famous for hearty meals, delicious sauces,
+        dumplings and traditional homemade desserts.
+        Discover some of the most popular Czech dishes!
+    </p>
+
+    <div class="cards">
+
+        <div class="card">
+            <img src="https://whiskedawaykitchen.com/wp-content/uploads/2024/07/czech-svickova-9.jpg" jsaction="" class="sFlh5c Jm0Uqe FyHeAf uT7N3d" style="max-width:1200px;--xGflle:0.6666666666666666;" alt="Svíčková (Czech Beef in Vegetable Cream Sauce) - Whisked Away Kitchen" jsname="kn3ccd">
+            <div class="card-content">
+                <h3>Svíčková na smetaně</h3>
+                <p>
+                    One of the most famous Czech dishes.
+                    It consists of beef served with a creamy vegetable
+                    sauce, bread dumplings, cranberries and whipped cream.
+                    It is a traditional meal often served on special occasions.
+                </p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://bestrecepty.cz/wp-content/uploads/2021/12/vepro-knedlo-zelo.jpg" jsaction="" class="sFlh5c Jm0Uqe FyHeAf uT7N3d" style="max-width:959px;--xGflle:1.2585301837270342;" alt="Tradiční knedlo zelo vepřo od babičky" jsname="kn3ccd">
+            <div class="card-content">
+                <h3>Vepřo knedlo zelo</h3>
+                <p>
+                    A classic Czech national dish made of roasted pork,
+                    bread or potato dumplings and sauerkraut.
+                    It is one of the most traditional meals in the Czech Republic.
+                </p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://madguru.dk/assets/opskrifter/gulas-tjekkisk-oksegullasch-oel-kommen.webp?v=1793354064" jsaction="" class="sFlh5c Jm0Uqe FyHeAf uT7N3d" style="max-width:1376px;--xGflle:1.7916666666666667;" alt="Guláš - Czech beef goulash with beer and caraway - MadGuru" jsname="kn3ccd">
+            <div class="card-content">
+                <h3>Czech Goulash</h3>
+                <p>
+                    Czech goulash is a popular dish made with beef,
+                    onions, paprika and spices.
+                    It is usually served with bread dumplings
+                    and is especially popular during colder months.
+                </p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://www.cooklikeczechs.com/wp-content/uploads/2020/03/authentical-czech-bramborak-recipe.jpg" jsaction="" class="sFlh5c Jm0Uqe FyHeAf uT7N3d" style="max-width:1116px;--xGflle:1;" alt="Authentic Czech Bramborák" jsname="kn3ccd">
+            <div class="card-content">
+                <h3>Bramboráky</h3>
+                <p>
+                    Traditional Czech potato pancakes made from grated
+                    potatoes, garlic, marjoram and flour.
+                    They are fried until golden and crispy.
+                </p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://cdn.myshoptet.com/usr/www.desi.cz/user/shop/big/734-8_75eb76c6-dcf3-4d14-bcd8-2a8a7134ffa8.png?ff=1&amp;x=1024&amp;y=768&amp;q=85&amp;ts=6ae5d45b&amp;sg=161563f2" jsaction="" class="sFlh5c Jm0Uqe FyHeAf uT7N3d" style="max-width:1024px;--xGflle:1.3333333333333333;" alt="Tradiční zákusky - mix 12 ks - Dési" jsname="kn3ccd">
+            <div class="card-content">
+                <h3>Traditional Czech Desserts</h3>
+                <p>
+                    Czech desserts include fruit dumplings, koláče
+                    and sweet pastries.
+                    They are often filled with fruit, poppy seeds,
+                    cottage cheese or jam.
+                </p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://thecreationofus.com/wp-content/uploads/2025/11/IMG_4458-1-768x1024.jpg" jsaction="" class="sFlh5c Jm0Uqe FyHeAf uT7N3d" style="max-width:768px;--xGflle:0.75;" alt="Czech It Out: Prague's Must-Try Foods &amp; Hidden Food Spots" jsname="kn3ccd">
+            <div class="card-content">
+                <h3>Trdelník</h3>
+                <p>
+                    A sweet pastry made from rolled dough,
+                    traditionally baked over heat and coated
+                    with sugar and cinnamon.
+                    It is especially popular with visitors in Prague.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- Czech Beer and Wine Culture -->
+<section class="attractions" id="beer-wine">
+
+    <h2 class="section-title">Czech Beer and Wine Culture</h2>
+
+    <p class="section-description">
+        The Czech Republic is famous for its beer traditions and
+        beautiful wine regions. From historic breweries and relaxing
+        beer gardens to vineyards and traditional wine cellars,
+        visitors can discover another wonderful part of Czech culture.
+    </p>
+
+    <div class="cards">
+
+        <div class="card">
+            <img src="https://asahi.s3-central.vshosting.cloud/pilsner-storage/c2b095a2-4dbc-4def-8488-7684ceddf2f6.jpeg" jsaction="" class="sFlh5c Jm0Uqe FyHeAf uT7N3d" style="max-width:2000px;--xGflle:1;" alt="Pilsner Urquell" jsname="kn3ccd">
+            <div class="card-content">
+                <h3>Czech Traditional Beer</h3>
+                <p>
+                    The Czech Republic is famous for its long brewing
+                    history and Pilsner-style lager. Beer is an important
+                    part of Czech culture, with many traditional breweries
+                    producing popular local varieties.
+                </p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://1gr.cz/fotky/idnes/19/052/cl5/ONK784ad0_micha2.png" jsaction="" class="sFlh5c Jm0Uqe FyHeAf uT7N3d" style="max-width:560px;--xGflle:1.7230769230769232;" alt="Legendární české míchané nápoje | Dobrá chuť | Lidovky.cz" jsname="kn3ccd">
+            <div class="card-content">
+                <h3>Historic Breweries</h3>
+                <p>
+                    Explore traditional Czech breweries and discover
+                    how beer is produced. Brewery tours offer visitors
+                    an opportunity to learn about brewing traditions
+                    and the history of Czech beer.
+                </p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=800&q=80"
+                 alt="Moravian wine">
+            <div class="card-content">
+                <h3>Moravian Wine</h3>
+                <p>
+                    Moravia, in the eastern part of the Czech Republic,
+                    is famous for its beautiful vineyards and quality wines.
+                    Visitors can discover local white and red wines
+                    while enjoying the countryside.
+                </p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://www.ocenenavina.cz/user/articles/images/palava.jpeg" jsaction="" class="sFlh5c Jm0Uqe FyHeAf uT7N3d" style="max-width:480px;--xGflle:1.5;" alt="Vinařské oblasti Čech a Moravy | OceněnáVína.cz" jsname="kn3ccd">
+            <div class="card-content">
+                <h3>Traditional Wine Cellars</h3>
+                <p>
+                    Visit charming wine cellars in Moravian villages.
+                    These traditional places offer a special atmosphere
+                    where visitors can learn about local wine-making
+                    traditions and regional culture.
+                </p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://dejrest.cz/assets/editorial-hospoda.webp" jsaction="" class="sFlh5c Jm0Uqe FyHeAf uT7N3d" style="max-width:1080px;--xGflle:1.5;" alt="Hospody v Praze 6 | DejRest" jsname="kn3ccd">
+            <div class="card-content">
+                <h3>Prague Beer Gardens</h3>
+                <p>
+                    Enjoy the relaxing atmosphere of Prague's outdoor
+                    beer gardens. They are popular meeting places
+                    where visitors can enjoy city views, traditional
+                    food and Czech hospitality.
+                </p>
+            </div>
+        </div>
+
+       
+
+<!-- Hotels -->
+<section class="Hotels" id="Hotel">
+
+    <h2 class="section-title">Hotels</h2>
+
+    <p class="section-description">
+        Find a place where to stay over the night.
+    </p>
+
+    <div class="cards">
+
+        <!-- First Hotel -->
+        <div class="card">
+
+            <img
+                src="https://images.trvl-media.com/lodging/103000000/102220000/102210800/102210752/77f709e7.jpg?impolicy=resizecrop&amp;rw=575&amp;rh=575&amp;ra=fill"
+                alt="The Cloud One Prague Hotel">
+
+            <div class="card-content">
+                <h3>Cloud One Hotel</h3>
+
+                <p>
+                    The Cloud One Prague is a contemporary, climate-neutral
+                    design hotel located in central Prague, just steps from
+                    Masarykovo nádraží station and within easy walking distance
+                    of the Old Town. Part of the Motel One Group, it blends
+                    modern style with sustainable, locally sourced Czech touches.
+                </p>
+            </div>
+
+        </div>
+  
+    </div>
+
+        <!-- Second Hotel -->
+        <div class="card">
+
+            <img
+                src="https://images.trvl-media.com/lodging/1000000/20000/18000/17986/5db2b778.jpg?impolicy=resizecrop&amp;rw=575&amp;rh=575&amp;ra=fill"
+                alt="Hilton Prague Atrium Hotel">
+
+            <div class="card-content">
+                <h3>Hilton Prague</h3>
+
+                <p>
+                    Whether you're looking for a stylish, Art Deco retreat
+                    steps away from historic Old Town Square or a modern
+                    riverside sanctuary complete with panoramic rooftop views,
+                    our two distinct 5-star properties offer effortless comfort,
+                    world-class dining, and easy access to everything Prague
+                    has to offer. Explore both locations below to find the
+                    perfect base for your stay.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+    </div>
+</section>
+
+    <section class="travel" id="travel">
+        <h2 class="section-title">Travel Information</h2>
+        <p>
+            Everything you need to know before visiting the beautiful city of Prague.
+        </p>
+
+        <div class="travel-info">
+            <div>
+                <h3>Country</h3>
+                <p>Czech Republic</p>
+            </div>
+
+            <div>
+                <h3>Currency</h3>
+                <p>Czech Koruna (CZK)</p>
+            </div>
+
+            <div>
+                <h3>Language</h3>
+                <p>Czech</p>
+            </div>
+
+            <div>
+                <h3>Best Season</h3>
+                <p>Spring and Autumn</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <h2>DISCOVER PRAGUE</h2>
+        <p>Explore. Experience. Remember.</p>
+        <p>&copy; 2026 Discover Prague. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
